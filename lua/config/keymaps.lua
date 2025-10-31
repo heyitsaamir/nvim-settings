@@ -25,6 +25,12 @@ vim.keymap.set("n", "<leader>yr", function()
   print("Copied relative path: " .. path)
 end, { desc = "Copy relative file path" })
 
+-- Move lines up/down
+vim.keymap.set("n", "<A-j>", ":m .+1<CR>==", { desc = "Move line down" })
+vim.keymap.set("n", "<A-k>", ":m .-2<CR>==", { desc = "Move line up" })
+vim.keymap.set("v", "<A-j>", ":m '>+1<CR>gv=gv", { desc = "Move block down" })
+vim.keymap.set("v", "<A-k>", ":m '<-2<CR>gv=gv", { desc = "Move block up" })
+
 -- Color column highlighting
 vim.api.nvim_set_hl(0, "ColorColumn", { bg = "#404040" }) -- Lighter gray background
 vim.api.nvim_create_augroup("BgHighlight", { clear = true })
@@ -35,7 +41,7 @@ vim.api.nvim_create_autocmd("WinEnter", {
   end,
 })
 vim.api.nvim_create_autocmd("WinLeave", {
-  group = "BgHighlight", 
+  group = "BgHighlight",
   callback = function()
     vim.wo.colorcolumn = "0"
   end,
